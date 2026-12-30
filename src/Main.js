@@ -35,7 +35,11 @@ const CONFIG = Object.freeze({
   BYTES_SUBIDA_POR_PARTE: 8 * 1024 * 1024,   // múltiplo de 256 KB, exigido por Drive
 
   MAX_FILAS: 40000,            // camino en memoria
-  MAX_FILAS_GRANDE: 400000,    // camino por conversión (tope de 10 M de celdas de una hoja)
+  // Google duplico el tope de una hoja a 20 M de celdas (disponible para
+  // todos desde septiembre de 2026). Con las 22 columnas de la plantilla
+  // caben mas de 900.000 registros; se deja margen por si la conversion
+  // agrega columnas vacias.
+  MAX_FILAS_GRANDE: 700000,    // camino por conversion a hoja de Google
   MAX_FILAS_ESCANEO: 1100000,  // recorrido máximo: lo que admite una hoja de Excel
   FILAS_POR_BLOQUE: 10000,     // filas que se leen de la hoja convertida por vez
   MAX_COLUMNAS_LECTURA: 100,
